@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Private user profile and Josour studio preferences isolated per authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "User display name."
+        },
+        "preferredTool": {
+          "type": "string",
+          "enum": ["all", "dollar", "weather", "currencies", "gold", "population", "haram"],
+          "description": "Default selected studio filter."
+        },
+        "preferredCurrency": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[A-Z]{3}$",
+          "description": "Preferred currency code for the quick converter."
+        },
+        "preferredKarat": {
+          "type": "string",
+          "enum": ["24", "21", "18", "14", "12"],
+          "description": "Preferred gold karat for the quick calculator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": ["uid", "preferredTool", "preferredCurrency", "preferredKarat", "createdAt", "updatedAt"]
+    },
+    "SavedSnapshot": {
+      "title": "SavedSnapshot",
+      "description": "A user-archived snapshot of daily Egyptian USD, gold, currency, weather, population, and Haram Makkah statistics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "toolId": {
+          "type": "string",
+          "enum": ["dollar", "weather", "currencies", "gold", "population", "haram"],
+          "description": "Which Josour tool was archived."
+        },
+        "dateLabelAr": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Cairo Arabic date label."
+        },
+        "headlineAr": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Summary headline of the saved snapshot."
+        },
+        "primaryMetric": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Primary numeric figure at snapshot time."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional user note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": ["userId", "toolId", "dateLabelAr", "headlineAr", "primaryMetric", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Private per-user preferences document."
+    },
+    "/users/{userId}/savedSnapshots/{snapshotId}": {
+      "schema": {
+        "$ref": "#/entities/SavedSnapshot"
+      },
+      "description": "Private archive of daily Josour rate snapshots saved by the user."
+    }
+  }
+}

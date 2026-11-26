@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: josour-live-portal
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: node server.ts
+    envVars:
+      - key: NODE_ENV
+        value: production
